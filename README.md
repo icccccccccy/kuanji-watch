@@ -1,15 +1,26 @@
 # 宽基行情监测
 
-用 Windows 电脑或安卓手机跟踪 **22 只 A 股宽基指数**和 **22 只宽基 ETF**。盘中看突破、放量和重要快讯，收盘后用多周期 K 线复盘。两端独立运行，无需登录、交易账户或付费 MCP。
+跟踪 **22 只 A 股宽基指数**和 **22 只宽基 ETF**。盘中查看突破、放量和重要快讯，收盘后用多周期 K 线复盘，比较指数和中国 10 年期国债收益率的走势推演。各设备独立运行，本地监测和规则推演无需登录或配置模型。
 
 | 设备 | 下载安装 | 使用指南 |
 | --- | --- | --- |
-| Windows 10 / 11 x64 | [**Windows v1.3.1 · EXE**](https://github.com/icccccccccy/kuanji-watch/releases/download/v1.3.1/KuanjiWatch-v1.3.1-Windows-x64-Setup.exe)　16.37 MiB | [安装、升级与桌面提醒](docs/Windows安装说明.txt) |
-| Android 8.0 及以上 | [**Android v1.3.0 · APK**](https://github.com/icccccccccy/kuanji-watch/releases/download/v1.3.1/KuanjiWatch-v1.3.0-Android.apk)　161 KiB | [安装与后台监测](docs/安卓安装说明.txt) |
+| macOS 13 及以上 · Apple 芯片 / Intel | [**macOS v1.5.0 试用版 · DMG**](https://github.com/icccccccccy/kuanji-watch/releases/download/v1.5.0/KuanjiWatch-v1.5.0-macOS-Universal.dmg)　22.11 MiB | [安装与运行限制](docs/macOS安装说明.txt) |
+| Android 8.0 及以上 | [**Android v1.5.0 · APK**](https://github.com/icccccccccy/kuanji-watch/releases/download/v1.5.0/KuanjiWatch-v1.5.0-Android.apk)　213 KiB | [安装与后台监测](docs/安卓安装说明.txt) |
+| Windows 10 / 11 x64 | [**Windows v1.5.0 · EXE**](https://github.com/icccccccccy/kuanji-watch/releases/download/v1.5.0/KuanjiWatch-v1.5.0-Windows-x64-Setup.exe)　16.52 MiB | [安装、升级与桌面提醒](docs/Windows安装说明.txt) |
 
-[版本记录](https://github.com/icccccccccy/kuanji-watch/releases)　·　[下载 SHA-256 校验文件](https://github.com/icccccccccy/kuanji-watch/releases/download/v1.3.1/SHA256SUMS.txt)　·　[在线核对校验值](docs/SHA256SUMS.txt)
+[版本记录](https://github.com/icccccccccy/kuanji-watch/releases)　·　[下载 SHA-256 校验文件](https://github.com/icccccccccy/kuanji-watch/releases/download/v1.5.0/SHA256SUMS.txt)　·　[在线核对校验值](docs/SHA256SUMS.txt)
 
-本次更新在 Windows 端加入内置收盘报告，安卓端沿用 v1.3.0。请从上表或 Releases 的 **Assets** 下载安装包。GitHub 自动生成的 Source code 压缩包仅含本仓库的介绍和说明文件。
+**Mac 用户请先阅读**　DMG 在 Windows 上交叉构建，已检查镜像内容、程序架构及临时签名的文件摘要。应用使用 ad hoc 签名，未获 Apple Developer ID 签名和公证，尚未经过 Mac 实机启动测试，系统可能阻止打开。
+
+请从上表或 Releases 的 **Assets** 下载安装包。GitHub 自动生成的 Source code 压缩包仅含本仓库的介绍和说明文件。
+
+## v1.5.0 走势推演与大模型
+
+- **指数推演**　选择指数，查看基准日、方向、第 3、10、20 个交易日的估计区间和失效条件。“前十”按第 20 个交易日估计区间中点相对基准收盘价的涨幅排序。
+- **国债推演**　查看中国 10 年期国债在第 20、60 个估值日的收益率区间。请核对估值日期和数据状态。
+- **历史验证**　使用历史时点可见的数据重算本地规则。历史结果无法保证未来表现，也不能衡量大模型的准确率。
+- **可选模型解读**　在“大模型设置”中填写自己的服务地址、模型名和 API 密钥。支持 OpenAI 兼容 Chat、OpenAI Responses 和 Anthropic Messages。Windows 需使用 WebView2 完整界面。
+- **隐私与费用**　只有主动测试连接或确认调用时，应用才会请求所选模型服务。可在发送前预览推演数据。请核对服务商、费用和隐私条款。密钥可仅在本次运行使用，选择记住后由本机系统保护。发布包不含个人密钥。
 
 ## 在同一个窗口看收盘报告
 
@@ -52,12 +63,14 @@
 
 **Windows**　需要 .NET Framework 4.8，完整图表界面需要 WebView2。升级前从系统托盘退出程序，卸载旧版后安装新版，保留本机行情记录。平时关闭主窗口会隐藏到托盘，电脑睡眠或退出程序会中断监测。
 
+**macOS**　关闭窗口后继续监测，点程序坞图标恢复窗口，按 Command + Q 退出。电脑休眠或系统通知权限受限时可能错过提醒。
+
 **安卓**　需要系统 WebView。每个交易日北京时间 09:20 起、15:00 前，到“设置”允许系统通知并开启后台监测，当日 15:10 自动停止，下一交易日需重新开启。手机省电策略可能影响通知。
 
 交易时段约每 10 秒请求一次行情，首次加载历史基准需要时间。以各品种显示的报价时间为准。记录保存在各自设备上，不跨设备同步。
 
 ## 安装与数据说明
 
-Windows 安装包未使用商业代码签名证书，安卓安装包由项目自行签名。安卓端已做联网和模拟界面测试，尚未完成真机安装及锁屏通知验证。请按设备安全策略安装并核对校验值。
+Windows 安装包未使用商业代码签名证书，安卓安装包由项目自行签名。安卓端沿用原有签名证书，本版已做离线模拟测试，尚未验证真机安装和锁屏通知。请按设备安全策略安装并核对校验值。
 
-行情来自新浪财经、腾讯行情、雪球、中证指数等公开服务，使用范围以各来源规定为准。公开成交片段可能合并多笔交易，无法据此认定下单账户或特定机构参与。成交额不等于净流入。应用仅供行情观察，不提供交易功能或投资建议。
+行情来自新浪财经、腾讯行情、雪球、中证指数、中债收益率曲线等公开服务，使用范围以各来源规定为准。公开成交片段可能合并多笔交易，无法据此认定下单账户或特定机构参与。成交额不等于净流入。应用仅供行情观察，不提供交易功能或投资建议。
