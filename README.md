@@ -1,22 +1,74 @@
 # 宽基行情监测
 
-跟踪 **22 只 A 股宽基指数**和 **22 只宽基 ETF**。盘中查看突破、放量和重要快讯，收盘后用多周期 K 线复盘，比较指数和中国 10 年期国债收益率的走势推演。各设备独立运行，本地监测和规则推演无需登录或配置模型。
+跟踪 **22 只 A 股宽基指数**和 **22 只宽基 ETF**。在一张日 K 图上对照均线、支撑带和压力带，盘中接收进带与越界提醒，收盘后切换日、周、月 K 复盘。行情监测和本地走势推演无需登录或配置模型。
 
 | 设备 | 下载安装 | 使用指南 |
 | --- | --- | --- |
-| macOS 13 及以上 · Apple 芯片 / Intel | [**macOS v1.5.0 试用版 · DMG**](https://github.com/icccccccccy/kuanji-watch/releases/download/v1.5.0/KuanjiWatch-v1.5.0-macOS-Universal.dmg)　22.11 MiB | [安装与运行限制](docs/macOS安装说明.txt) |
-| Android 8.0 及以上 | [**Android v1.5.0 · APK**](https://github.com/icccccccccy/kuanji-watch/releases/download/v1.5.0/KuanjiWatch-v1.5.0-Android.apk)　213 KiB | [安装与后台监测](docs/安卓安装说明.txt) |
-| Windows 10 / 11 x64 | [**Windows v1.5.0 · EXE**](https://github.com/icccccccccy/kuanji-watch/releases/download/v1.5.0/KuanjiWatch-v1.5.0-Windows-x64-Setup.exe)　16.52 MiB | [安装、升级与桌面提醒](docs/Windows安装说明.txt) |
+| Windows 10 / 11 x64 | [**Windows v1.6.4 · EXE**](https://github.com/icccccccccy/kuanji-watch/releases/download/v1.6.4/KuanjiWatch-v1.6.4-Windows-x64-Setup.exe)　16.59 MiB | [安装、升级与桌面提醒](docs/Windows安装说明.txt) |
+| macOS 13 及以上 · Apple 芯片 / Intel | [**macOS v1.6.4 试用版 · DMG**](https://github.com/icccccccccy/kuanji-watch/releases/download/v1.6.4/KuanjiWatch-v1.6.4-macOS-Universal.dmg)　22.14 MiB | [安装与运行限制](docs/macOS安装说明.txt) |
+| Android 8.0 及以上 | [**Android v1.6.3 · APK**](https://github.com/icccccccccy/kuanji-watch/releases/download/v1.6.4/KuanjiWatch-v1.6.3-Android.apk)　244.58 KiB | [安装与后台监测](docs/安卓安装说明.txt) |
 
-[版本记录](https://github.com/icccccccccy/kuanji-watch/releases)　·　[下载 SHA-256 校验文件](https://github.com/icccccccccy/kuanji-watch/releases/download/v1.5.0/SHA256SUMS.txt)　·　[在线核对校验值](docs/SHA256SUMS.txt)
+[本次更新](https://github.com/icccccccccy/kuanji-watch/releases/tag/v1.6.4)　·　[历史版本](https://github.com/icccccccccy/kuanji-watch/releases)　·　[下载 SHA-256 校验文件](https://github.com/icccccccccy/kuanji-watch/releases/download/v1.6.4/SHA256SUMS.txt)　·　[在线核对校验值](docs/SHA256SUMS.txt)
 
-**Mac 用户请先阅读**　DMG 在 Windows 上交叉构建，已检查镜像内容、程序架构及临时签名的文件摘要。应用使用 ad hoc 签名，未获 Apple Developer ID 签名和公证，尚未经过 Mac 实机启动测试，系统可能阻止打开。
+Windows 升级前请从托盘退出并卸载旧版，本机行情记录会保留。Mac 版采用临时签名，未经 Apple Developer ID 签名及公证，尚未在 Mac 实机验证，系统可能阻止打开。安卓沿用原签名证书。请下载上表中的安装包，GitHub 自动生成的 Source code 压缩包只含介绍、截图和说明文件。
 
-请从上表或 Releases 的 **Assets** 下载安装包。GitHub 自动生成的 Source code 压缩包仅含本仓库的介绍和说明文件。
+## 选指数，看大图
 
-## v1.5.0 图解 · 从走势推演到结果验证
+桌面版 v1.6.4 默认打开日 K。左侧约三分之一用于搜索和切换指数，右侧约三分之二留给图表。按 **↑ / ↓** 切换指数，点搜索框旁的展开按钮可查看完整行情表。
 
-第一次使用，直接打开 **走势推演** 就能查看本地规则的判断。无需填写 API 密钥。Windows 版从顶部进入，安卓版从 **指数** 首页或任一指数详情页进入。
+![科创 50 的 60 日日 K，左侧为宽基列表，右侧显示三条均线、支撑带和最新报价](images/v1.6.4/desktop-index.png)
+
+点 **日 K** 右侧的斜向双箭头，暂时收起指数列表和市场概览。按 **Esc** 或再点一次箭头恢复分栏。
+
+<details>
+<summary>查看科创 50 放大后的图表</summary>
+
+![放大后的科创 50 图表，横向展开 60 个交易日并标注支撑带上下沿](images/v1.6.4/desktop-focus.png)
+
+</details>
+
+## 看懂支撑带和压力带
+
+MA5 与 MA10、MA5 与 MA20、MA10 与 MA20 三组均线都完成同向交叉后，取三个交点的最低值和最高值作为区间边界。上穿形成紫色支撑带，下穿形成橙色压力带。区间从收盘确认日向右延伸，点图下方的卡片可以查看三个交点。
+
+![浅色模式下的创业板 50，紫色支撑带和橙色压力带部分重叠，图下方分别列出边界与盘中位置](images/v1.6.4/desktop-bands.png)
+
+以图中的**创业板 50** 为例，盘中报价 **2310.39** 位于支撑带 **2265.12–2383.60** 内，仍低于压力带下沿 **2317.51**。两条带可重叠，分别判断。列表中的“区间位置”和右上角的“综合”使用原有关键价位，因此可能与均线带状态不同。
+
+> 桌面截图取自 2026 年 12 月 18 日盘中。图中现价随行情更新，最后一根已收盘日 K 截至 12 月 17 日。示例点位仅用于说明界面。
+
+### 哪些变化会提醒
+
+| 有效报价的变化 | 本机提醒 |
+| --- | --- |
+| 由支撑带外进入带内，含边界 | 进入支撑带 |
+| 从支撑带下沿或上方跌至下沿以下 | 跌破支撑带下沿 |
+| 由压力带外进入带内，含边界 | 进入压力带 |
+| 从压力带上沿或下方升至上沿以上 | 突破压力带上沿 |
+
+**每次重新触发都提醒，不设冷却时间。** 一直停在带内不会反复提示，离开后再次进入会再提醒。盘中越界后，仍要等收盘价跌破支撑下沿或突破压力上沿，才确认相应区间失效。隐藏图层不影响监测。
+
+交易时段约每 10 秒比较有效报价。采样之间的短暂变化可能遗漏，跳过整个区间时不会补发“进入”提醒。桌面端可在 **今日提醒 → 均线带** 核对记录，安卓端开启后台监测后在 **异动** 查看。
+
+### 在手机上核对三个交点
+
+安卓 v1.6.3 的指数详情页可以分别开关两条带。点 **交点明细** 查看每次交叉的日期和点位。以下是安卓界面的离线模拟截图，左图展开支撑带，右图展开压力带。
+
+<p align="center">
+  <a href="images/v1.6.4/android-support.png"><img src="images/v1.6.4/android-support.png" width="39%" alt="安卓创业板指日 K，下方展开三组均线上穿交点"></a>
+  <a href="images/v1.6.4/android-resistance.png"><img src="images/v1.6.4/android-resistance.png" width="39%" alt="安卓日 K，展示重叠区间和三组均线下穿交点"></a>
+</p>
+
+## 查看全 A 情绪 V9
+
+从 **V9 情绪** 导入自己的 UTF-8 格式 V9 补数逐日 CSV，最大 16 MiB。安装包不附带个人历史数据。请核对表中最后一个交易日，刷新行情不会自动补齐 V9 数据。更新时可重新导入完整表格。文件保存在当前设备，不会随模型推演请求发送。
+
+## 走势推演与历史验证
+
+打开 **走势推演** 即可比较宽基指数与中国 10 年期国债收益率的参考区间。下方保留 v1.5.0 的功能演示，便于查阅原有操作。
+
+<details>
+<summary>展开指数推演、国债验证、模型设置和安卓操作图解</summary>
 
 ### 1. 用科创 50 看懂一条推演
 
@@ -59,6 +111,8 @@
   <a href="images/v1.5.0/android-review.png"><img src="images/v1.5.0/android-review.png" width="31%" alt="安卓模拟界面，科创 50 的方向和区间验证"></a>
   <a href="images/v1.5.0/android-model.png"><img src="images/v1.5.0/android-model.png" width="31%" alt="安卓模拟界面，10 年期国债的模型示例回答"></a>
 </p>
+
+</details>
 
 ## 在同一个窗口看收盘报告
 
